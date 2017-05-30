@@ -1,17 +1,13 @@
-{  
-   "createDate":"string",
-   "createdBy":"string",
-   "modifiedBy":"string",
-   "modifiedDate":"string",
+{
    "examConfig":{  
       "examName":"CET",
       "examDescription":"This is the entrance exam for Graduation",
       "weightage":200,
       "skipQuestion":false,
-      "examType":"ACTUAL/MOCK",
-      "startDate":"21/05/2017",
-      "endDate":"21/05/2017",
-      "duration":"03:30:00",
+      "examType":"ACTUAL",
+      "startDate":"2017-06-12",
+      "endDate":"2017-06-12",
+      "duration":"2017-06-12 03:30:00",
       "sections":[  
          {  
             "sectionName":"Quantitative Aptitude",
