@@ -2,7 +2,7 @@
 
 As we all know Spring Data is an aid to writing repository style data access layer. No doubt Spring Data helps in eliminating boiler plate code by providing some of the basic CRUD functionality for the entity. But how about leveraging this feature along with providing ```` business specific custom implementation ```` of query methods. Well, the authors of Spring Data have designed it such that it supports this usecase.
 
-However you need to be familiarize to the  nomenclature Spring data understands to interpret the implementation as intended. ````This Blog aims at helping you get started with custom implementation of query or even reuse library implementation by providing appropriate inputs````. So lets get started.......
+However you need to familiarize to the  nomenclature Spring data understands to interpret the implementation as intended. ````This Blog aims at helping you get started with custom implementation of query or even reuse library implementation by providing appropriate inputs````. So lets get started.......
 
 ## Writing Custom Query method in Spring Data MongoDB##
 
