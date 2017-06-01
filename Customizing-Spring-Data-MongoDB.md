@@ -4,12 +4,12 @@ As we all know Spring Data is an aid to writing repository style data access lay
 
 However you need to familiarize to the  nomenclature Spring data understands to interpret the implementation as intended. ````This Blog aims at helping you get started with custom implementation of query or even reuse library implementation by providing appropriate inputs````. So lets get started.......
 
-## Writing Custom Query method in Spring Data MongoDB##
+## Writing Custom Query method in Spring Data MongoDB ##
 
 Let's assume we have a usecase which is not satisfied by spring Data and we intend to provide an implementation to fulfill the business scenario. Consider ````Person```` is a MongoDB collection, consisting of an embedded object ````Address```` and we are trying to write a custom query to fetch Person having a certain age  and living in a given locality.
 
 
-```
+```java
 @Document
 public class Person{
 
@@ -43,10 +43,11 @@ public class Address{
 
   //getters and setters for the above attributes
 }
+
 ```
 Write a custom repository interface with the query method signature
 
-```
+```java
 public interface PersonRepositoryCustom
 {
   public List<Person> fetchPersonByAgeAndLocality(int age, String locality);
@@ -55,7 +56,7 @@ public interface PersonRepositoryCustom
 Provide the implementation of the custom query method in an class having "Impl" as the postfix in the class name as its the default postfix  
 > Note: In case of annotation driven java configuration Repository infrastructure tries to autodetect custom implementations by scanning for classes below the package where core repository interface (PersonRepository) is present.
 
-```
+```java
 public class PersonRepositoryImpl implements PersonRepositoryCustom
 {
   private final MongoOperations operations;
@@ -68,7 +69,7 @@ public class PersonRepositoryImpl implements PersonRepositoryCustom
 
     @Override
     	public List<Person> fetchPersonByAgeAndLocality(int age, String locality) {
-    		Query searchQuery = new Query(); 
+    		Query searchQuery = new Query();
                 searchQuery.addCriteria(Criteria.where("age").is(age));
                 searchQuery.addCriteria(Criteria.where("address.locality").is(locality));
     		List<Person> people = operations.find(searchQuery, Person.class);
@@ -77,10 +78,10 @@ public class PersonRepositoryImpl implements PersonRepositoryCustom
 }
 ```
 
-It possible to have a custom repository class having postfix other than "Impl".In such case these classes need to follow the naming convention of appending the namespace element’s attribute ** repository-impl-postfix ** to the found repository interface name.
+It possible to have a custom repository class having postfix other than "Impl".In such case these classes need to follow the naming convention of appending the namespace element’s attribute **repository-impl-postfix**  to the found repository interface name.
 
 Example:Configuration example
-```
+```xml
 <repositories base-package="com.test.repository" />
 
 <repositories base-package="com.test.repository" repository-impl-postfix="Implementation" />
@@ -88,9 +89,9 @@ Example:Configuration example
 ```
 The first configuration example will try to look up a class com.test.repository.PersonRepositoryImpl to act as custom repository implementation, whereas the second example will try to lookup com.test.repository.PersonRepositoryImplementation.
 
-Finally, make sure that the core repository interface extends the custom repository interface. By injecting ** PersonRepository ** , you can invoke both spring data library and custom implementation.
+Finally, make sure that the core repository interface extends the custom repository interface. By injecting **PersonRepository** , you can invoke both spring data library and custom implementation.
 
-```
+```java
 @Repository
 public interface PersonRepository extends MongoRepository<String,Person> , PersonRepositoryCustom {
 
