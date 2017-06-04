@@ -10,11 +10,16 @@ Let's assume we have a usecase which is not satisfied by spring Data and we inte
 
 
 ```java
+package com.test.model;
+
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.annotation.Id;
+
 @Document
 public class Person{
 
     @Id
-  	private String id;
+    private String id;
 
     private String firstname;
 
@@ -48,6 +53,10 @@ public class Address{
 Write a custom repository interface with the query method signature
 
 ```java
+package com.test.repository;
+
+import com.test.model.Person;
+
 public interface PersonRepositoryCustom
 {
   public List<Person> fetchPersonByAgeAndLocality(int age, String locality);
@@ -57,6 +66,14 @@ Provide the implementation of the custom query method in an class having "Impl" 
 > Note: In case of annotation driven java configuration Repository infrastructure tries to autodetect custom implementations by scanning for classes below the package where core repository interface (PersonRepository) is present.
 
 ```java
+package com.test.repository;
+
+import com.test.model.Person;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+
 public class PersonRepositoryImpl implements PersonRepositoryCustom
 {
   private final MongoOperations operations;
@@ -92,7 +109,14 @@ The first configuration example will try to look up a class com.test.repository.
 Finally, make sure that the core repository interface extends the custom repository interface. By injecting **PersonRepository** , you can invoke both spring data library and custom implementation.
 
 ```java
-@Repository
+package com.test.repository;
+
+
+import com.test.model.Person;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
+
+@RepositoryRestResource
 public interface PersonRepository extends MongoRepository<String,Person> , PersonRepositoryCustom {
 
 }
