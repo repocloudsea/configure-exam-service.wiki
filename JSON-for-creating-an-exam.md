@@ -1,4 +1,4 @@
-{
+```{
    "examConfig":{  
       "examName":"CET",
       "examDescription":"This is the entrance exam for Graduation",
